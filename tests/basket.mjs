@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {quote,validateLines,eligible} from '../lib/pricing.mjs';
+const products=[{id:'item',price:1850,sale_price:1499,stock:3,variants:[{options:[{label:'Royal',price_delta:450}]}]}];
+const item={productId:'item',quantity:2,unitPrice:1949,variantLabel:'Royal'};
+assert.equal(validateLines([item],products)[0].unit_price,1949);
+assert.throws(()=>validateLines([{...item,unitPrice:1499}],products));
+assert.throws(()=>validateLines([item,item],products));
+assert.throws(()=>validateLines([{...item,variantLabel:'Missing'}],products));
+assert.equal(quote(3898,null).totalAmount,3898);
+assert.equal(quote(1498,null).shippingFee,99);
+assert.equal(quote(1499,null).shippingFee,0);
+const coupon={is_active:true,min_order_amount:999,discount_type:'percent',discount_value:10};
+assert.equal(quote(3898,coupon).totalAmount,3508);
+assert.equal(eligible(coupon,900),false);
+assert.equal(eligible({...coupon,expires_at:'2020-01-01'},3898),false);
+console.log('Basket and pricing checks passed.');

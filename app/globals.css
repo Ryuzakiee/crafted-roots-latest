@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand text-ink font-body antialiased selection:bg-turmeric-light selection:text-bark;
+    overflow-x: hidden;
+    width: 100%;
+    min-height: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-bark;
+  }
+}
+
+/* Custom Lacquer Gradient Stripes */
+.bg-lacquer-gradient {
+  background: linear-gradient(
+    90deg,
+    #0e7490 0%,
+    #d97706 33%,
+    #dc2626 66%,
+    #451a03 100%
+  );
+}
+
+/* Safe Area Insets for Modern Mobile Screens (Notches / Home Indicators) */
+.safe-area-pb {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+.safe-area-pt {
+  padding-top: max(env(safe-area-inset-top), 0.5rem);
+}
+
+/* Touch Momentum Scrolling for Mobile Carousels & Rows */
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf7f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d97706;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b45309;
+}
+
+/* Continue the opening's gentle movement without shifting page content. */
+@media (prefers-reduced-motion: no-preference) {
+  .roots-announcement {
+    background-size: 125% 100%;
+    animation: roots-light 11s ease-in-out infinite alternate;
+  }
+  .roots-announcement > svg {
+    animation: roots-glint 4s ease-in-out infinite;
+  }
+  .roots-landscape {
+    animation: roots-drift 14s ease-in-out infinite alternate;
+  }
+  .opacity-0 > .roots-landscape { animation-play-state: paused; }
+}
+@keyframes roots-light {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes roots-glint {
+  0%, 70%, 100% { transform: rotate(0deg) scale(1); }
+  85% { transform: rotate(12deg) scale(1.16); }
+}
+@keyframes roots-drift {
+  from { transform: scale(1.045) translateX(-1%); }
+  to { transform: scale(1.09) translateX(1%); }
+}
